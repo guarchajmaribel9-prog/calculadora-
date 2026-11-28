@@ -1,0 +1,82 @@
+@model List<Calculadora.Models.Operacion>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Calculadora</title>
+    <style>
+        body { font-family: Arial; max-width: 600px; margin: 30px auto; padding: 20px; }
+        h2 { text-align: center; color: #2c3e50; }
+        .caja { background: #f8f9fa; padding: 25px; border-radius: 10px; }
+        input, select, button { padding: 10px; margin: 5px; font-size: 16px; border-radius: 5px; border: 1px solid #ccc; }
+        button { cursor: pointer; font-weight: bold; }
+        .btn-calcular { background: #27ae60; color: white; border: none; }
+        .btn-limpiar { background: #e74c3c; color: white; border: none; }
+        .btn-exportar { background: #3498db; color: white; border: none; }
+        .resultado { font-size: 20px; font-weight: bold; color: #2980b9; margin-top: 15px; }
+        .error { color: #e74c3c; font-weight: bold; margin: 10px 0; }
+        .historial { margin-top: 25px; }
+        .operacion { padding: 4px 0; border-bottom: 1px solid #ddd; }
+    </style>
+</head>
+<body>
+    <h2>🧮 Calculadora</h2>
+
+    <div class="caja">
+        <form asp-action="Calcular" method="post">
+            <div>
+                <label>Número 1:</label>
+                <input type="number" name="numero1" step="any" required>
+            </div>
+            <div>
+                <label>Número 2:</label>
+                <input type="number" name="numero2" step="any" required>
+            </div>
+            <div>
+                <label>Operación:</label>
+                <select name="operacion">
+                    <option value="Suma">Suma (+)</option>
+                    <option value="Resta">Resta (-)</option>
+                    <option value="Multiplicacion">Multiplicación (×)</option>
+                    <option value="Division">División (÷)</option>
+                </select>
+            </div>
+            <br>
+            <button type="submit" class="btn-calcular">Calcular</button>
+        </form>
+
+        @if (ViewBag.MensajeError != null)
+        {
+            <div class="error">@ViewBag.MensajeError</div>
+        }
+
+        @if (ViewBag.Resultado != null)
+        {
+            <div class="resultado">✅ Resultado: @ViewBag.Resultado</div>
+        }
+
+        <form asp-action="Limpiar" method="post" style="margin-top:15px;">
+            <button type="submit" class="btn-limpiar">AC — Limpiar todo</button>
+        </form>
+
+        <form asp-action="ExportarCSV" method="get" style="margin-top:10px;">
+            <button type="submit" class="btn-exportar">📁 Exportar a CSV</button>
+        </form>
+    </div>
+
+    <div class="historial">
+        <h3>📋 Historial de Operaciones</h3>
+        @if (Model.Count == 0)
+        {
+            <p>No hay operaciones registradas aún.</p>
+        }
+        else
+        {
+            foreach (var op in Model)
+            {
+                <div class="operacion">@op</div>
+            }
+        }
+    </div>
+</body>
+</html>
